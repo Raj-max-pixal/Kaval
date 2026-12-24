@@ -20,6 +20,8 @@
   <a href="#contributor">Contributor</a>
 </p>
 
+<p align="center">Built by <a href="https://github.com/Raj-max-pixal"><b>Raj-max-pixal</b></a></p>
+
 **Kavalan CoWork** (காவலன், "guardian") helps police Investigating Officers read call records, internet records, subscriber forms and bank statements. An officer asks in **Tamil, English or Tanglish** and gets an answer that names the exact file and row behind it. Everything runs on one computer, with no internet.
 
 ## The problem
@@ -46,7 +48,22 @@ Red numbers are citations. When the records cannot answer, it says so and does n
 
 <img src="docs/images/documents.gif" alt="A request for a telecom notice first asks for the officer's rank and reply address, then creates PDF and DOCX files." width="100%">
 
-Open a sample: [report in English](docs/samples/report_en_v1.pdf) · [report in Tamil](docs/samples/report_ta_v1.pdf) · [bilingual telecom letter](docs/samples/letter_telecom_demo-telecom_both_v1.pdf) · [bank letter (DOCX)](docs/samples/letter_bank_900100200301_en_v1.docx) · [email draft](docs/samples/email_bank_900100200301_en_v1.txt)
+Real pages made by the backend. Click one to open the PDF.
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/samples/report_en_v1.pdf"><img src="docs/images/report-english.png" alt="First page of the investigation report in English"></a></td>
+    <td width="33%"><a href="docs/samples/report_ta_v1.pdf"><img src="docs/images/report-tamil.png" alt="First page of the investigation report in Tamil"></a></td>
+    <td width="33%"><a href="docs/samples/letter_telecom_demo-telecom_both_v1.pdf"><img src="docs/images/letter-tamil.png" alt="Letter to a telecom operator in Tamil"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Report in English</td>
+    <td align="center">Report in Tamil</td>
+    <td align="center">Letter to a telecom operator</td>
+  </tr>
+</table>
+
+All samples: [report in English](docs/samples/report_en_v1.pdf) · [report in Tamil](docs/samples/report_ta_v1.pdf) · [bilingual telecom letter](docs/samples/letter_telecom_demo-telecom_both_v1.pdf) · [bank letter (DOCX)](docs/samples/letter_bank_900100200301_en_v1.docx) · [email draft](docs/samples/email_bank_900100200301_en_v1.txt)
 
 ## What it does
 
