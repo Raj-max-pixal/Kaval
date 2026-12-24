@@ -203,7 +203,7 @@ evidence_demo/       Invented evidence with an answer key
 
 ## Status and limits
 
-- This repository holds the backend and its API. The React frontend is built on the API guides above.
+- This repository holds the backend and its API. The React frontend is a separate part that uses the API guides above.
 - Scanned PDFs, images and phone backups are listed and hashed, but not read.
 - Before real use, a Tamil speaker should review `backend/docs/wording.py`, and the Legal Cell should review `backend/chat/legal.py`.
 
