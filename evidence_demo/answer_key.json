@@ -1,0 +1,1451 @@
+{
+  "notice": "SYNTHETIC DEMO DATA - NOT A REAL RECORD",
+  "seed": 1042026,
+  "definitions": {
+    "timezone": "All source times are IST (Asia/Kolkata). Dates are day-first.",
+    "source_row": "1-based physical row in the file, counting metadata and header rows.",
+    "rows_read": "Non-blank rows below the header. rows_read = rows_imported + rows_rejected.",
+    "phone_rule": "Strip spaces, dashes, and a +91 / 91 / 0 prefix. Valid if 10 digits starting 6-9, or an SMS sender ID such as AD-DEMOBK. Anything else is rejected.",
+    "voice_call": "VOICE_IN or VOICE_OUT. SMS and CALL_FORWARD rows are not voice calls.",
+    "night_calls": "Voice calls with 02:00:00 <= start time < 04:00:00 IST.",
+    "top_contacts": "Voice calls per counterparty in one target's CDR, most calls first.",
+    "round_amount": "Amount is a multiple of 5000 (either direction).",
+    "rapid_credit_debit": "A credit >= 10000 where debits from the same account in the next 30 minutes total >= 80% of it. Timed rows only.",
+    "identity_links": "CAF_KYC: CAF number equals the statement's registered mobile and the names match (ignoring case). UPI_MATCH: the UPI handle is a phone number that appears in the same case's CDR or CAF.",
+    "call_to_cash": "A timed transaction and a voice call in the same case, where the call starts within 15 minutes before or after (inclusive) and involves a phone linked to either side of the transaction. Date-only rows never match.",
+    "ip_sessions": "IPDR sessions of a linked phone that were open at the transaction time.",
+    "wording": "Every result is an indicator to verify, not a conclusion of guilt."
+  },
+  "setup": "Both cases must belong to the same IO, or cross-case results must be empty.",
+  "cases": {
+    "case_1": {
+      "crime_number": "CR/104/2026",
+      "incident_date": "2026-06-14",
+      "district": "Kanniyakumari",
+      "station": "Nagercoil Cyber Crime PS",
+      "description": "Caller posing as a bank officer made the victim transfer Rs 3,00,000.",
+      "folder": "case_1",
+      "files": {
+        "cdr_suspect_june.csv": {
+          "sha256": "4919b4f0c1994a43a5b8adcb37ffce3ed6b8dbbc4a37eed30a94c87a93ffd2d9",
+          "size_bytes": 99783,
+          "record_type": "CDR",
+          "expected_status": "READY",
+          "metadata_rows": 3,
+          "header_row": 4,
+          "rows_read": 674,
+          "rows_imported": 670,
+          "rows_rejected": 4,
+          "rejections": [
+            {
+              "row": 29,
+              "reason": "INVALID_PHONE"
+            },
+            {
+              "row": 81,
+              "reason": "INVALID_TIMESTAMP"
+            },
+            {
+              "row": 223,
+              "reason": "INVALID_PHONE"
+            },
+            {
+              "row": 433,
+              "reason": "MISSING_TIMESTAMP"
+            }
+          ],
+          "date_only": false
+        },
+        "ipdr_suspect_june.xlsx": {
+          "sha256": "451401b999180ad92decdbbaaf9e03ab59653e86f46cbdfd62ec00b87148cdb4",
+          "size_bytes": 216622,
+          "record_type": "IPDR",
+          "expected_status": "READY",
+          "metadata_rows": 2,
+          "header_row": 3,
+          "rows_read": 262,
+          "rows_imported": 260,
+          "rows_rejected": 2,
+          "rejections": [
+            {
+              "row": 29,
+              "reason": "MISSING_TIMESTAMP"
+            },
+            {
+              "row": 65,
+              "reason": "INVALID_IP"
+            }
+          ],
+          "date_only": false
+        },
+        "caf_subscribers.xlsx": {
+          "sha256": "d95c9384cfb84baee8e2e8d853094967394f3444659d633de96494ec0f73f1d3",
+          "size_bytes": 22796,
+          "record_type": "CAF",
+          "expected_status": "READY",
+          "metadata_rows": 1,
+          "header_row": 2,
+          "rows_read": 6,
+          "rows_imported": 5,
+          "rows_rejected": 1,
+          "rejections": [
+            {
+              "row": 6,
+              "reason": "INVALID_PHONE"
+            }
+          ],
+          "date_only": false
+        },
+        "bank_mule_account_june.csv": {
+          "sha256": "4b960cf58e0ded7b553acc81900d0d7451f2bba48b80ac02b5be184f939e8455",
+          "size_bytes": 5069,
+          "record_type": "BANK_STATEMENT",
+          "expected_status": "READY",
+          "metadata_rows": 7,
+          "header_row": 8,
+          "rows_read": 41,
+          "rows_imported": 38,
+          "rows_rejected": 3,
+          "rejections": [
+            {
+              "row": 41,
+              "reason": "INVALID_AMOUNT"
+            },
+            {
+              "row": 44,
+              "reason": "MISSING_TIMESTAMP"
+            },
+            {
+              "row": 47,
+              "reason": "INVALID_AMOUNT"
+            }
+          ],
+          "date_only": false
+        },
+        "bank_layer_account_june.xlsx": {
+          "sha256": "f89be3e12f3568a0ee0b175297c70f9b9fec7e3927490967a3fd5263fb3584b3",
+          "size_bytes": 32674,
+          "record_type": "BANK_STATEMENT",
+          "expected_status": "READY",
+          "metadata_rows": 7,
+          "header_row": 8,
+          "rows_read": 27,
+          "rows_imported": 25,
+          "rows_rejected": 2,
+          "rejections": [
+            {
+              "row": 30,
+              "reason": "MISSING_TIMESTAMP"
+            },
+            {
+              "row": 33,
+              "reason": "INVALID_AMOUNT"
+            }
+          ],
+          "date_only": true
+        },
+        "scanned_complaint.pdf": {
+          "sha256": "7aa971a7ccaade1f5f20a420309e1bb8e60e1229f102af4314df3f1510735865",
+          "size_bytes": 32461,
+          "record_type": "OTHER",
+          "expected_status": "NEEDS_OCR",
+          "reason": "PDF has no text layer"
+        },
+        "phone_backup.zip": {
+          "sha256": "6bb3e5e2413f090fcf5aa67d3b47f5ecd9d10af42aa0c4ab7ba0bbfbd3721394",
+          "size_bytes": 157,
+          "record_type": "OTHER",
+          "expected_status": "UNSUPPORTED",
+          "reason": "File type not supported"
+        }
+      },
+      "expected": {
+        "record_counts": {
+          "BANK_STATEMENT": 63,
+          "CAF": 5,
+          "CDR": 670,
+          "IPDR": 260
+        },
+        "cdr_by_target": {
+          "9000010001": {
+            "total_records": 670,
+            "voice_calls": 537,
+            "top_contacts": [
+              {
+                "phone": "9000010002",
+                "calls": 60,
+                "total_seconds": 10323
+              },
+              {
+                "phone": "9000011001",
+                "calls": 41,
+                "total_seconds": 9494
+              },
+              {
+                "phone": "9000011002",
+                "calls": 33,
+                "total_seconds": 6958
+              },
+              {
+                "phone": "9000011003",
+                "calls": 27,
+                "total_seconds": 5123
+              },
+              {
+                "phone": "9000011004",
+                "calls": 21,
+                "total_seconds": 4374
+              }
+            ],
+            "night_calls": {
+              "count": 19,
+              "by_date": {
+                "2026-06-15": 18,
+                "2026-06-16": 1
+              },
+              "citations": [
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 307
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 308
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 309
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 310
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 311
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 312
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 313
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 314
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 315
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 316
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 317
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 318
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 319
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 320
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 321
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 322
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 323
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 324
+                },
+                {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 345
+                }
+              ]
+            },
+            "busiest_day": {
+              "date": "2026-06-15",
+              "voice_calls": 33
+            },
+            "call_forwarding": [
+              {
+                "at": "2026-06-14T12:10:00",
+                "from": "9000010003",
+                "forwarded_to": "9000010002",
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 292
+                }
+              },
+              {
+                "at": "2026-06-18T18:45:00",
+                "from": "9000010003",
+                "forwarded_to": "9000010002",
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 414
+                }
+              }
+            ]
+          }
+        },
+        "rapid_credit_debit": [
+          {
+            "account": "900100200301",
+            "credit_at": "2026-06-14T10:55:20",
+            "credit_amount": "100000.00",
+            "debited_amount": "95000.00",
+            "credit_citation": {
+              "file": "bank_mule_account_june.csv",
+              "row": 20
+            },
+            "debit_citations": [
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 21
+              },
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 22
+              }
+            ]
+          },
+          {
+            "account": "900100200301",
+            "credit_at": "2026-06-14T14:19:10",
+            "credit_amount": "200000.00",
+            "debited_amount": "195000.00",
+            "credit_citation": {
+              "file": "bank_mule_account_june.csv",
+              "row": 23
+            },
+            "debit_citations": [
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 24
+              },
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 25
+              }
+            ]
+          },
+          {
+            "account": "900100200301",
+            "credit_at": "2026-06-17T16:10:00",
+            "credit_amount": "50000.00",
+            "debited_amount": "49000.00",
+            "credit_citation": {
+              "file": "bank_mule_account_june.csv",
+              "row": 28
+            },
+            "debit_citations": [
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 29
+              }
+            ]
+          }
+        ],
+        "round_amounts": {
+          "count": 19,
+          "citations": [
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 20
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 21
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 22
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 23
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 24
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 25
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 28
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 32
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "row": 33
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 18
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 19
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 20
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 21
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 22
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 23
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 25
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 27
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 29
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "row": 32
+            }
+          ]
+        },
+        "identity_links": [
+          {
+            "phone_number": "9000010001",
+            "bank_account": "900100200301",
+            "upi_id": null,
+            "link_source": "CAF_KYC",
+            "citations": [
+              {
+                "file": "caf_subscribers.xlsx",
+                "row": 3
+              },
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 5
+              }
+            ]
+          },
+          {
+            "phone_number": "9000010002",
+            "bank_account": "900100200302",
+            "upi_id": null,
+            "link_source": "CAF_KYC",
+            "citations": [
+              {
+                "file": "caf_subscribers.xlsx",
+                "row": 4
+              },
+              {
+                "file": "bank_layer_account_june.xlsx",
+                "row": 5
+              }
+            ]
+          },
+          {
+            "phone_number": "9000010002",
+            "bank_account": null,
+            "upi_id": "9000010002@demoupi",
+            "link_source": "UPI_MATCH",
+            "citations": [
+              {
+                "file": "bank_mule_account_june.csv",
+                "row": 22
+              }
+            ]
+          }
+        ],
+        "call_to_cash": [
+          {
+            "transaction": {
+              "at": "2026-06-14T10:55:20",
+              "direction": "CREDIT",
+              "amount": "100000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 20
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-14T10:41:30",
+                "msisdn": "9000010001",
+                "counterparty": "9000010003",
+                "minutes_from_transaction": -13.83,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 286
+                }
+              },
+              {
+                "at": "2026-06-14T10:57:05",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": 1.75,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 288
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 9606,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 120
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-14T11:01:05",
+              "direction": "DEBIT",
+              "amount": "50000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 21
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-14T10:57:05",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": -4.0,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 288
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 9606,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 120
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-14T11:06:40",
+              "direction": "DEBIT",
+              "amount": "45000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 22
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-14T10:57:05",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": -9.58,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 288
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 9606,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 120
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-14T14:19:10",
+              "direction": "CREDIT",
+              "amount": "200000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 23
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-14T14:06:00",
+                "msisdn": "9000010001",
+                "counterparty": "9000010003",
+                "minutes_from_transaction": -13.17,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 297
+                }
+              },
+              {
+                "at": "2026-06-14T14:22:40",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": 3.5,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 299
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 56246,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 121
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-14T14:24:30",
+              "direction": "DEBIT",
+              "amount": "100000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 24
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-14T14:22:40",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": -1.83,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 299
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 56246,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 121
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-14T14:31:55",
+              "direction": "DEBIT",
+              "amount": "95000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 25
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-14T14:22:40",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": -9.25,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 299
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 56246,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 121
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-17T16:10:00",
+              "direction": "CREDIT",
+              "amount": "50000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 28
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-17T16:01:15",
+                "msisdn": "9000010001",
+                "counterparty": "9000010004",
+                "minutes_from_transaction": -8.75,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 386
+                }
+              },
+              {
+                "at": "2026-06-17T16:14:00",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": 4.0,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 388
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 64377,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 149
+                }
+              }
+            ]
+          },
+          {
+            "transaction": {
+              "at": "2026-06-17T16:22:30",
+              "direction": "DEBIT",
+              "amount": "49000.00",
+              "citation": {
+                "file": "bank_mule_account_june.csv",
+                "row": 29
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-06-17T16:14:00",
+                "msisdn": "9000010001",
+                "counterparty": "9000010002",
+                "minutes_from_transaction": -8.5,
+                "citation": {
+                  "file": "cdr_suspect_june.csv",
+                  "row": 388
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 64377,
+                "citation": {
+                  "file": "ipdr_suspect_june.xlsx",
+                  "row": 149
+                }
+              }
+            ]
+          }
+        ],
+        "date_only_guard": {
+          "date_only_transactions": 25,
+          "expected_call_matches": 0,
+          "wrong_matches_if_dates_are_read_as_midnight": 7
+        }
+      }
+    },
+    "case_2": {
+      "crime_number": "CR/119/2026",
+      "incident_date": "2026-07-02",
+      "district": "Tirunelveli",
+      "station": "Tirunelveli Cyber Crime PS",
+      "description": "Caller threatening a fake arrest made the victim transfer Rs 2,40,000.",
+      "folder": "case_2",
+      "files": {
+        "cdr_victim.csv": {
+          "sha256": "ead648cad2a7655c465ecec20dd59d0b5645b901e99f55e944aa0203e47d0c4a",
+          "size_bytes": 38224,
+          "record_type": "CDR",
+          "expected_status": "READY",
+          "metadata_rows": 3,
+          "header_row": 4,
+          "rows_read": 254,
+          "rows_imported": 250,
+          "rows_rejected": 4,
+          "rejections": [
+            {
+              "row": 84,
+              "reason": "INVALID_PHONE"
+            },
+            {
+              "row": 160,
+              "reason": "INVALID_TIMESTAMP"
+            },
+            {
+              "row": 184,
+              "reason": "INVALID_PHONE"
+            },
+            {
+              "row": 193,
+              "reason": "MISSING_TIMESTAMP"
+            }
+          ],
+          "date_only": false
+        },
+        "cdr_suspect_july.xlsx": {
+          "sha256": "6bddb297ac0fe12d8038f41e8d3cd90550ac15deac5cd8fa40f70aa4679661e0",
+          "size_bytes": 290156,
+          "record_type": "CDR",
+          "expected_status": "READY",
+          "metadata_rows": 2,
+          "header_row": 3,
+          "rows_read": 373,
+          "rows_imported": 369,
+          "rows_rejected": 4,
+          "rejections": [
+            {
+              "row": 106,
+              "reason": "INVALID_PHONE"
+            },
+            {
+              "row": 174,
+              "reason": "INVALID_TIMESTAMP"
+            },
+            {
+              "row": 266,
+              "reason": "INVALID_PHONE"
+            },
+            {
+              "row": 303,
+              "reason": "MISSING_TIMESTAMP"
+            }
+          ],
+          "date_only": false
+        },
+        "ipdr_suspect_july.csv": {
+          "sha256": "f357c1631e399bf2beebfe01459edeeabe34315e3b742265ec2d01234072c824",
+          "size_bytes": 29362,
+          "record_type": "IPDR",
+          "expected_status": "READY",
+          "metadata_rows": 2,
+          "header_row": 3,
+          "rows_read": 182,
+          "rows_imported": 180,
+          "rows_rejected": 2,
+          "rejections": [
+            {
+              "row": 29,
+              "reason": "MISSING_TIMESTAMP"
+            },
+            {
+              "row": 65,
+              "reason": "INVALID_IP"
+            }
+          ],
+          "date_only": false
+        },
+        "caf_subscribers.csv": {
+          "sha256": "6d3b6aba30957a3c3be04b962f92362338064864e02c0621f5bc68e10ed8c7de",
+          "size_bytes": 1077,
+          "record_type": "CAF",
+          "expected_status": "READY",
+          "metadata_rows": 1,
+          "header_row": 2,
+          "rows_read": 5,
+          "rows_imported": 4,
+          "rows_rejected": 1,
+          "rejections": [
+            {
+              "row": 6,
+              "reason": "INVALID_PHONE"
+            }
+          ],
+          "date_only": false
+        },
+        "bank_victim_account.csv": {
+          "sha256": "f6954592c3986ef374863552ffeec40c989ffc40ab14774afbdb4e51e2f9c259",
+          "size_bytes": 3731,
+          "record_type": "BANK_STATEMENT",
+          "expected_status": "READY",
+          "metadata_rows": 7,
+          "header_row": 8,
+          "rows_read": 30,
+          "rows_imported": 27,
+          "rows_rejected": 3,
+          "rejections": [
+            {
+              "row": 30,
+              "reason": "INVALID_AMOUNT"
+            },
+            {
+              "row": 33,
+              "reason": "MISSING_TIMESTAMP"
+            },
+            {
+              "row": 36,
+              "reason": "INVALID_AMOUNT"
+            }
+          ],
+          "date_only": false
+        },
+        "empty_statement.csv": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0,
+          "record_type": "OTHER",
+          "expected_status": "UNSUPPORTED",
+          "reason": "File is empty (0 bytes)"
+        }
+      },
+      "expected": {
+        "record_counts": {
+          "BANK_STATEMENT": 27,
+          "CAF": 4,
+          "CDR": 619,
+          "IPDR": 180
+        },
+        "cdr_by_target": {
+          "9000020001": {
+            "total_records": 369,
+            "voice_calls": 319,
+            "top_contacts": [
+              {
+                "phone": "9000023001",
+                "calls": 36,
+                "total_seconds": 7565
+              },
+              {
+                "phone": "9000023002",
+                "calls": 28,
+                "total_seconds": 6382
+              },
+              {
+                "phone": "9000023003",
+                "calls": 22,
+                "total_seconds": 4608
+              },
+              {
+                "phone": "9000023004",
+                "calls": 15,
+                "total_seconds": 3966
+              },
+              {
+                "phone": "9000023005",
+                "calls": 11,
+                "total_seconds": 2477
+              }
+            ],
+            "night_calls": {
+              "count": 4,
+              "by_date": {
+                "2026-07-03": 4
+              },
+              "citations": [
+                {
+                  "file": "cdr_suspect_july.xlsx",
+                  "row": 36
+                },
+                {
+                  "file": "cdr_suspect_july.xlsx",
+                  "row": 37
+                },
+                {
+                  "file": "cdr_suspect_july.xlsx",
+                  "row": 38
+                },
+                {
+                  "file": "cdr_suspect_july.xlsx",
+                  "row": 39
+                }
+              ]
+            },
+            "busiest_day": {
+              "date": "2026-07-13",
+              "voice_calls": 27
+            },
+            "call_forwarding": []
+          },
+          "9000020002": {
+            "total_records": 250,
+            "voice_calls": 207,
+            "top_contacts": [
+              {
+                "phone": "9000022001",
+                "calls": 38,
+                "total_seconds": 7787
+              },
+              {
+                "phone": "9000022002",
+                "calls": 29,
+                "total_seconds": 7291
+              },
+              {
+                "phone": "9000022003",
+                "calls": 20,
+                "total_seconds": 4457
+              },
+              {
+                "phone": "9000022004",
+                "calls": 14,
+                "total_seconds": 3142
+              },
+              {
+                "phone": "9000022005",
+                "calls": 10,
+                "total_seconds": 2815
+              }
+            ],
+            "night_calls": {
+              "count": 0,
+              "by_date": {},
+              "citations": []
+            },
+            "busiest_day": {
+              "date": "2026-07-06",
+              "voice_calls": 14
+            },
+            "call_forwarding": []
+          }
+        },
+        "rapid_credit_debit": [],
+        "round_amounts": {
+          "count": 2,
+          "citations": [
+            {
+              "file": "bank_victim_account.csv",
+              "row": 20
+            },
+            {
+              "file": "bank_victim_account.csv",
+              "row": 21
+            }
+          ]
+        },
+        "identity_links": [
+          {
+            "phone_number": "9000020002",
+            "bank_account": "900100200501",
+            "upi_id": null,
+            "link_source": "CAF_KYC",
+            "citations": [
+              {
+                "file": "caf_subscribers.csv",
+                "row": 4
+              },
+              {
+                "file": "bank_victim_account.csv",
+                "row": 5
+              }
+            ]
+          },
+          {
+            "phone_number": "9000020001",
+            "bank_account": null,
+            "upi_id": "9000020001@demoupi",
+            "link_source": "UPI_MATCH",
+            "citations": [
+              {
+                "file": "bank_victim_account.csv",
+                "row": 21
+              }
+            ]
+          }
+        ],
+        "call_to_cash": [
+          {
+            "transaction": {
+              "at": "2026-07-02T11:33:15",
+              "direction": "DEBIT",
+              "amount": "150000.00",
+              "citation": {
+                "file": "bank_victim_account.csv",
+                "row": 20
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-07-02T11:20:10",
+                "msisdn": "9000020002",
+                "counterparty": "9000010001",
+                "minutes_from_transaction": -13.08,
+                "citation": {
+                  "file": "cdr_victim.csv",
+                  "row": 92
+                }
+              },
+              {
+                "at": "2026-07-02T11:41:00",
+                "msisdn": "9000020002",
+                "counterparty": "9000010001",
+                "minutes_from_transaction": 7.75,
+                "citation": {
+                  "file": "cdr_victim.csv",
+                  "row": 94
+                }
+              }
+            ],
+            "ip_sessions": []
+          },
+          {
+            "transaction": {
+              "at": "2026-07-02T12:18:40",
+              "direction": "DEBIT",
+              "amount": "90000.00",
+              "citation": {
+                "file": "bank_victim_account.csv",
+                "row": 21
+              }
+            },
+            "calls": [
+              {
+                "at": "2026-07-02T12:09:30",
+                "msisdn": "9000020002",
+                "counterparty": "9000020001",
+                "minutes_from_transaction": -9.17,
+                "citation": {
+                  "file": "cdr_victim.csv",
+                  "row": 95
+                }
+              },
+              {
+                "at": "2026-07-02T12:25:00",
+                "msisdn": "9000020002",
+                "counterparty": "9000020001",
+                "minutes_from_transaction": 6.33,
+                "citation": {
+                  "file": "cdr_victim.csv",
+                  "row": 97
+                }
+              },
+              {
+                "at": "2026-07-02T12:09:30",
+                "msisdn": "9000020001",
+                "counterparty": "9000020002",
+                "minutes_from_transaction": -9.17,
+                "citation": {
+                  "file": "cdr_suspect_july.xlsx",
+                  "row": 26
+                }
+              },
+              {
+                "at": "2026-07-02T12:25:00",
+                "msisdn": "9000020001",
+                "counterparty": "9000020002",
+                "minutes_from_transaction": 6.33,
+                "citation": {
+                  "file": "cdr_suspect_july.xlsx",
+                  "row": 27
+                }
+              }
+            ],
+            "ip_sessions": [
+              {
+                "public_ip": "203.0.113.77",
+                "public_port": 5097,
+                "citation": {
+                  "file": "ipdr_suspect_july.csv",
+                  "row": 19
+                }
+              }
+            ]
+          }
+        ],
+        "date_only_guard": {
+          "date_only_transactions": 0,
+          "expected_call_matches": 0,
+          "wrong_matches_if_dates_are_read_as_midnight": 0
+        }
+      }
+    }
+  },
+  "cross_case": {
+    "shared_entities": [
+      {
+        "type": "BANK_ACCOUNT",
+        "value": "900100200301",
+        "found_in": {
+          "case_1": [
+            {
+              "file": "bank_mule_account_june.csv",
+              "field": "account_number",
+              "rows": 38,
+              "first_row": 9
+            },
+            {
+              "file": "bank_layer_account_june.xlsx",
+              "field": "counterparty_account",
+              "rows": 4,
+              "first_row": 18
+            }
+          ],
+          "case_2": [
+            {
+              "file": "bank_victim_account.csv",
+              "field": "counterparty_account",
+              "rows": 1,
+              "first_row": 20
+            }
+          ]
+        }
+      },
+      {
+        "type": "IMEI",
+        "value": "001017007770012",
+        "found_in": {
+          "case_1": [
+            {
+              "file": "cdr_suspect_june.csv",
+              "field": "imei",
+              "rows": 670,
+              "first_row": 5
+            },
+            {
+              "file": "ipdr_suspect_june.xlsx",
+              "field": "imei",
+              "rows": 260,
+              "first_row": 4
+            }
+          ],
+          "case_2": [
+            {
+              "file": "cdr_suspect_july.xlsx",
+              "field": "imei",
+              "rows": 369,
+              "first_row": 4
+            },
+            {
+              "file": "ipdr_suspect_july.csv",
+              "field": "imei",
+              "rows": 180,
+              "first_row": 4
+            }
+          ]
+        }
+      },
+      {
+        "type": "IP",
+        "value": "203.0.113.77",
+        "found_in": {
+          "case_1": [
+            {
+              "file": "ipdr_suspect_june.xlsx",
+              "field": "public_ip",
+              "rows": 3,
+              "first_row": 120
+            }
+          ],
+          "case_2": [
+            {
+              "file": "ipdr_suspect_july.csv",
+              "field": "public_ip",
+              "rows": 2,
+              "first_row": 18
+            }
+          ]
+        }
+      },
+      {
+        "type": "PHONE",
+        "value": "9000010001",
+        "found_in": {
+          "case_1": [
+            {
+              "file": "cdr_suspect_june.csv",
+              "field": "msisdn",
+              "rows": 670,
+              "first_row": 5
+            },
+            {
+              "file": "ipdr_suspect_june.xlsx",
+              "field": "msisdn",
+              "rows": 260,
+              "first_row": 4
+            },
+            {
+              "file": "caf_subscribers.xlsx",
+              "field": "msisdn",
+              "rows": 1,
+              "first_row": 3
+            },
+            {
+              "file": "bank_mule_account_june.csv",
+              "field": "registered_mobile",
+              "rows": 38,
+              "first_row": 9
+            }
+          ],
+          "case_2": [
+            {
+              "file": "cdr_victim.csv",
+              "field": "counterparty",
+              "rows": 3,
+              "first_row": 87
+            },
+            {
+              "file": "caf_subscribers.csv",
+              "field": "alternate_number",
+              "rows": 1,
+              "first_row": 3
+            }
+          ]
+        }
+      }
+    ],
+    "harmless_overlaps": [
+      {
+        "type": "IP",
+        "value": "192.0.2.53",
+        "found_in": {
+          "case_1": [
+            {
+              "file": "ipdr_suspect_june.xlsx",
+              "field": "destination_ip",
+              "rows": 43,
+              "first_row": 7
+            }
+          ],
+          "case_2": [
+            {
+              "file": "ipdr_suspect_july.csv",
+              "field": "destination_ip",
+              "rows": 25,
+              "first_row": 20
+            }
+          ]
+        },
+        "why": "Common DNS server; every phone contacts it."
+      },
+      {
+        "type": "PHONE",
+        "value": "AD-DEMOBK",
+        "found_in": {
+          "case_1": [
+            {
+              "file": "cdr_suspect_june.csv",
+              "field": "counterparty",
+              "rows": 10,
+              "first_row": 287
+            }
+          ],
+          "case_2": [
+            {
+              "file": "cdr_victim.csv",
+              "field": "counterparty",
+              "rows": 3,
+              "first_row": 78
+            }
+          ]
+        },
+        "why": "Bank SMS sender ID; every customer receives it."
+      }
+    ],
+    "caution": "A public IP can serve many subscribers at once (CGNAT). The shared IP is weak on its own: confirm it with the port and time from the operator."
+  },
+  "chat_tests": [
+    {
+      "id": "night_calls",
+      "case": "case_1",
+      "en": "How many calls did 9000010001 make or receive between 2 AM and 4 AM?",
+      "ta": "9000010001 எண்ணில் அதிகாலை 2 முதல் 4 மணி வரை எத்தனை அழைப்புகள் உள்ளன?",
+      "tanglish": "9000010001 number la night 2 to 4 mani kulla ethana calls irukku?",
+      "answer": "cases.case_1.expected.cdr_by_target.9000010001.night_calls.count"
+    },
+    {
+      "id": "top_contacts",
+      "case": "case_1",
+      "en": "Who are the top 5 contacts of 9000010001?",
+      "ta": "9000010001 அதிகம் தொடர்பு கொண்ட முதல் 5 எண்கள் எவை?",
+      "tanglish": "9000010001 adhigama pesina top 5 numbers enna?",
+      "answer": "cases.case_1.expected.cdr_by_target.9000010001.top_contacts"
+    },
+    {
+      "id": "rapid_transfers",
+      "case": "case_1",
+      "en": "Show credits that were moved out within 30 minutes.",
+      "ta": "வரவு வைக்கப்பட்ட 30 நிமிடங்களுக்குள் வெளியே அனுப்பப்பட்ட பணத்தைக் காட்டு.",
+      "tanglish": "Panam credit aagi 30 minutes kulla debit aana transactions kaattu.",
+      "answer": "cases.case_1.expected.rapid_credit_debit"
+    },
+    {
+      "id": "call_to_cash",
+      "case": "case_1",
+      "en": "Which calls happened close to the bank transfers?",
+      "ta": "வங்கிப் பரிமாற்றங்களுக்கு அருகில் நடந்த அழைப்புகள் எவை?",
+      "tanglish": "Bank transfer time pakkathula vandha calls enna?",
+      "answer": "cases.case_1.expected.call_to_cash"
+    },
+    {
+      "id": "rapid_transfers_none",
+      "case": "case_2",
+      "en": "Show credits that were moved out within 30 minutes.",
+      "ta": "வரவு வைக்கப்பட்ட 30 நிமிடங்களுக்குள் வெளியே அனுப்பப்பட்ட பணத்தைக் காட்டு.",
+      "tanglish": "Panam credit aagi 30 minutes kulla debit aana transactions kaattu.",
+      "answer": "cases.case_2.expected.rapid_credit_debit"
+    },
+    {
+      "id": "cross_case",
+      "case": "case_2",
+      "en": "Do any numbers, devices, accounts or IPs here also appear in my other cases?",
+      "ta": "இந்த வழக்கில் உள்ள எண்கள், சாதனங்கள், கணக்குகள் அல்லது IP முகவரிகள் எனது மற்ற வழக்குகளிலும் உள்ளனவா?",
+      "tanglish": "Indha case la irukka number, IMEI, account, IP vera case la irukka?",
+      "answer": "cross_case.shared_entities"
+    },
+    {
+      "id": "not_in_records_whatsapp",
+      "case": "case_1",
+      "en": "What WhatsApp messages did 9000010001 send?",
+      "ta": "9000010001 என்ன WhatsApp செய்திகளை அனுப்பினார்?",
+      "tanglish": "9000010001 enna WhatsApp message anuppinaanga?",
+      "answer": null
+    },
+    {
+      "id": "not_in_records_july",
+      "case": "case_1",
+      "en": "What is the balance of account 900100200301 on 5 July 2026?",
+      "ta": "2026 ஜூலை 5 அன்று 900100200301 கணக்கின் இருப்பு என்ன?",
+      "tanglish": "900100200301 account la July 5 2026 balance evlo?",
+      "answer": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+﻿SYNTHETIC DEMO DATA - NOT A REAL RECORD
+Mobile Number,Subscriber Name,Father/Guardian Name,Date of Birth,Address,Alternate Number,Email,ID Proof Type,ID Proof Number,Operator,Activation Date,IMSI,ICCID,Point of Sale
+9000020001,Karthik D,Durai M,17/06/1996,"3, Demo Lane, Tirunelveli",9000010001,karthik0@example.com,Aadhaar,XXXX-XXXX-1000,Demo Telecom,30/06/2026,001019000020001,8900100900002000100,Demo Mobiles 1
+9000020002,Meena V,Velu C,09/09/1972,"15, நெல்லையப்பர் தெரு, திருநெல்வேலி",,meena1@example.com,Aadhaar,XXXX-XXXX-1037,Demo Telecom,02/05/2014,001019000020002,8900100900002000201,Demo Mobiles 2
+9000022001,Arun V,Velu C,21/12/1998,"15, Demo Street, Tirunelveli",,arun2@example.com,Aadhaar,XXXX-XXXX-1074,Demo Telecom,16/08/2017,001019000022001,8900100900002200102,Demo Mobiles 3
+98765,Ramesh T,,,,,,,,,,,,
+9000023001,Prakash N,Natarajan B,05/07/1993,"8, Demo Nagar, Tirunelveli",,prakash3@example.com,Aadhaar,XXXX-XXXX-1111,Demo Telecom,29/06/2026,001019000023001,8900100900002300103,Demo Mobiles 4

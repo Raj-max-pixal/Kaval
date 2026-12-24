@@ -1,0 +1,3 @@
+# Evidence must stay byte for byte the same, or its SHA-256 hashes change.
+evidence_demo/** -text
+*.sql text eol=lf

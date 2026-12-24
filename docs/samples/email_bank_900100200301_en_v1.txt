@@ -1,0 +1,32 @@
+Subject: Case CR/104/2026: request for bank account records
+
+The Nodal Officer / Branch Manager
+Demo Bank
+
+Sir / Madam,
+
+Case CR/104/2026 of Nagercoil Cyber Crime PS, Kanniyakumari district, is under investigation. The incident date is 14-06-2026.
+
+Please provide the records listed below for account / UPI ID 900100200301, for the period 30-06-2026 to 31-07-2026:
+
+Records requested:
+
+- Account statement, with the exact time, reference number, and counterparty name and account or UPI ID of each transaction
+
+Please send the records as CSV or Excel files, with a signed certificate confirming that they are true copies of your system's records.
+
+Please preserve the original records until this office confirms that they are no longer needed.
+
+Please send the reply to nagercoil.cyber@example.com.
+
+Please keep this request confidential and do not inform the customer.
+
+Yours faithfully,
+
+Test IO
+Inspector of Police
+Nagercoil Cyber Crime PS, Kanniyakumari
+
+Case number: CR/104/2026
+User: officer1
+Generated at: 24-12-2026 18:24:50 IST
